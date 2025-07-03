@@ -1,0 +1,32 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 1-01</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app"> 
+        <ul>
+            <li v-for="(item,index) in tab"><button @click="delete_(index)">-</button> {{item}}</li>
+        </ul>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data(){
+                return{
+                    tab:['premier','deuxieme','troisieme']
+                }
+            },
+
+            methods:{
+                delete_(index){
+                    this.tab.splice(index,1)
+                }
+            }
+        });
+        app.mount('#app')
+    </script>
+</body>
+</html>

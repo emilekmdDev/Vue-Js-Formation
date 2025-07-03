@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 2-07</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app"> 
+        <greeting name="emile"></greeting>
+        <greeting name="lea"></greeting>
+        <greeting name="martin"></greeting>
+    </div>
+    <script>
+        const Greeting = {
+            props:['name'],
+            template:'<h1>Bonjour {{name}}</h1>'
+        }
+        const app = Vue.createApp({
+            components:{
+                'greeting':Greeting
+            }
+        });
+        app.mount('#app')
+    </script>
+</body> 
+</html>

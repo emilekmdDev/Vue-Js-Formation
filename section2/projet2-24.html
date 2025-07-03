@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PROJECT 2-24</title> 
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    </head>
+    <body>
+        <div id="app"> 
+            <input type="text" v-model="texte"><br>
+            {{capitilize}} <br>
+            {{inverse}}
+        </div>
+        <script>
+            const app = Vue.createApp({
+                data(){
+                    return{
+                        texte:''
+                    }
+                },
+                computed:{
+                    capitilize(){
+                        let t = this.texte.split(' ')
+                        t=t.map(element => {
+                            return element.charAt(0).toUpperCase()+element.slice(1)
+                        });
+                        return  t.join(' ')
+                    },
+                    inverse(){
+                        return this.texte.split('').reverse().join('')
+                    }
+                }
+            });
+            app.mount('#app')
+        </script>
+    </body>
+</html>

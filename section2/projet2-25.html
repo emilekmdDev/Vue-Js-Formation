@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PROJECT 2-25</title> 
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    </head>
+    <body>
+        <div id="app"> 
+            <button @click="nb++">{{nb}}</button>
+        </div>
+        <script>
+            const app = Vue.createApp({
+                data(){
+                    return{
+                        nb:0
+                    }
+                },
+                watch:{
+                    nb(newValue){
+                        if (newValue==10) this.nb=0;
+                    }
+                }
+            });
+            app.mount('#app')
+        </script>
+    </body>
+</html>

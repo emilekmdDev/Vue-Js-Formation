@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PROJECT 2-29</title> 
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+        <style>
+            .t-enter-from,.t-leave-to{
+                opacity: 0;
+            }
+
+            .t-enter-active,.t-leave-active{
+                transition: opacity 2s ease-in-out;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="app"> 
+            <button @click="visible=!visible">
+                <span v-if="visible">cacher</span>
+                <span v-else>afficher</span>
+            </button>
+            <transition name="t">
+                <div v-if="visible">
+                    <img src="../section1/image.jpeg">
+                </div>
+            </transition>
+        </div>
+        <script>
+            const app = Vue.createApp({
+                data(){
+                    return{
+                        visible:true
+                    }
+                }
+            });
+            app.mount('#app')
+        </script>
+    </body>
+</html>

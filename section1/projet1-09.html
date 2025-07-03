@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 1-09 </title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app"> 
+        <p>Nom : <span v-text="personne.nom"></span></p>
+        <p>Prenom : <span v-html="personne.prenom"></span></p>
+        <p>Age : <span v-text="personne.age"></span></p>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data(){
+                setTimeout(()=>{
+                    this.personne.age+=25
+                },3000)
+                return{
+                    personne:{
+                        nom:'kamdem',
+                        prenom:'<font color=green>emile</font>',
+                        age:25
+                    }
+                }
+            }
+        });
+        vm=app.mount('#app')
+
+        vm.personne.nom = 'deo'
+    </script>
+</body>
+</html>

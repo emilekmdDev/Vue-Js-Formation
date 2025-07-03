@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 2-05</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app"> 
+        <cpt-loc></cpt-loc>
+        <rand-bnt></rand-bnt>
+    </div>
+    <script>
+        const CptLoc = {
+            data(){
+                return{
+                    nb:0
+                }
+            },
+            template: '<button @click="nb++">{{nb}}</button>'
+        }
+
+        const RandBtn = {
+            data(){
+                return{
+                    nb:''
+                }
+            },
+            methods:{
+                display(){  
+                    this.nb=Math.floor(Math.random()*100)+1;
+                }
+            },
+            template: '<button @click="display">{{nb}}</button>'
+        }
+        const app = Vue.createApp({
+            components:{
+                'cpt-loc':CptLoc,
+                'rand-bnt':RandBtn
+            }
+        });
+        app.mount('#app')
+    </script>
+</body> 
+</html>

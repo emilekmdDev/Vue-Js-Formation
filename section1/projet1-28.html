@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 1-01</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app"> 
+        <ul>
+            <li v-for="(personne,index) in personnes" :key="index">
+                {{personne.nom}} {{personne.prenom}} {{personne.age}}
+            </li>
+        </ul>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data(){
+                return{
+                    personnes: [
+                        {nom: 'kamdem',prenom: 'emile',age: 22},
+                        {nom: 'tamdem',prenom: 'dores',age: 21},
+                        {nom: 'Mefire',prenom: 'deo',age: 22}
+                ]
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+</html>

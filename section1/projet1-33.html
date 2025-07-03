@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 1-01</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app"> 
+        <div>
+            <label for="couleurs">Couleurs</label>
+            <select name="" id="coleurs" v-model="couleur">
+                <option value="red">Rouge</option>
+                <option value="green">Vert</option>
+                <option value="blue">Bleue</option>
+            </select>
+
+            <label for="tailles">Tailles</label>
+            <select name="" id="tailles" v-model="taille">
+                <option value="16px">16px</option>
+                <option value="20px">20px</option>
+                <option value="32px">32px</option>
+                <option value="40px">40px</option>
+            </select>
+        </div>
+        <br>
+        
+        <p :style="{color: couleur,fontSize:taille}">
+            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Odit aut eos vitae eius laborum ipsa! Magni libero minima voluptates animi culpa molestias voluptate, neque pariatur suscipit aliquam, incidunt, illum sequi. Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis, id. Similique, maiores ad. Maxime exercitationem quaerat non commodi illum facere perferendis totam molestiae. Recusandae placeat obcaecati saepe, sequi qui adipisci.
+        </p>
+
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data(){
+                return{
+                    couleur:'red',
+                    taille:'16px'
+                }
+            }
+        });
+        app.mount('#app')
+    </script>
+</body>
+</html>

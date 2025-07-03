@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 1-08</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app"> 
+        <p v-text="textBrut"></p>
+        <p v-html="textHtml"></p>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data(){
+                return{
+                    textBrut:"texte simple",
+                    textHtml:"<font color=red><u> un texte rouge</u></font>"
+                }
+            }
+        });
+        app.mount('#app')
+    </script>
+</body>
+</html>

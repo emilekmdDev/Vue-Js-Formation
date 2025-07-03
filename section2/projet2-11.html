@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 2-11</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app"> 
+        <randvalue max="10"></randvalue>
+        <randvalue max="100"></randvalue>
+        <randvalue max="1000"></randvalue>
+    </div>
+    <script>
+        const app = Vue.createApp({
+        });
+        app.component('randvalue',{
+            props:['max'],
+            template:'<div>{{Math.floor(Math.random()*max+1)}}</div>'
+        })
+        app.mount('#app')
+    </script>
+</body> 
+</html>

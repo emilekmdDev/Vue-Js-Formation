@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PROJECT 1-19</title> 
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    </head>
+    <body>
+        <div id="app"> 
+            <art titre="Titre de l'article"><p>Texte de l'article</p></art>
+        </div>
+        <script>
+            const app = Vue.createApp({
+            });
+            app.component('art',{
+                props:['titre'],
+                template:`<div>
+                        <h2>{{titre}}</h2>
+                        <slot></slot>
+                    </div>
+                    `
+            })
+            app.mount('#app')
+        </script>
+    </body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PROJECT 2-14</title> 
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.10.0/axios.min.js" integrity="sha512-WkZrEcQ5LMyNy6Y2PQf+Tu3vMcsmKKRKuPXtJSTHQJ3mpuvLRlA5dlDDhrrcXfyWr6Z/y3wIMfjfqVFO/gDZYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    </head>
+    <body>
+        <div id="app"> 
+            <tous :users="usersdata"></tous>
+        </div>
+        <script>
+            const app = Vue.createApp({
+                data(){
+                    return{
+                        usersdata:[]
+                    }
+                },
+                created(){
+                    const addresse = 'https://randomuser.me/api/?results=10'
+                    axios.get(addresse).then((response)=>{
+                        console.log(response.data['results']);
+                        this.usersdata=response.data['results']
+                    })
+                }
+            });
+
+            app.component('un',{
+                props:['name','email','phone','chemin'],
+                template:`<div>
+                    <img :src="chemin" alt="">
+                    <div>
+                        <p>{{name}}</p>
+                        <p>{{email}}</p>
+                        <p>{{phone}}</p>
+                    </div>
+                </div>`
+            });
+
+            app.component('tous',{
+                props:['users'],
+                template:`
+                <div v-for="(user,index) in users" :key="index">
+                    <un :name="user.login.username" :phone="user.phone" :email="user.email" :chemin="user.picture.large"></un>
+                </div>
+                `
+            });
+            app.mount('#app');
+        </script>
+        <style>
+            .user{
+                display: flex;
+            }
+
+            #app >*{
+                margin: 20px;
+            }
+        </style>
+    </body> 
+</html>

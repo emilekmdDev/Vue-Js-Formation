@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 1-01</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    
+    <style>
+        .done{
+            opacity: 0.2;
+        }
+    </style>
+    
+</head>
+<body>
+    <div id="app"> 
+        <p>Quel languages de programmation connaissez vous</p>
+        <input type="text" v-model="language">
+        <input type="button" @click="add" value="+">
+        <div>
+    
+            <ul>
+                <div v-for="(language,index) in languages">
+                    <input type="checkbox" :checked="language.state" :class="{done:language.state}" :id="index" v-model="language.state">
+                    <label :for="index">{{language.valeur}}</label>
+                    <span v-if="language.state"> Done </span>
+                    <span v-else> Not done </span>
+                </div>
+            </ul>
+        </div>
+
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data(){
+                return{
+                    languages:[],
+                    language:""
+                }
+            },
+
+            methods:{
+                add(){
+                    this.languages.push({state:false,valeur:this.language})
+                    this.language=""
+                }
+            }
+        });
+        app.mount('#app')
+    </script>
+</body>
+</html>

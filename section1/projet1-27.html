@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 1-01</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app"> 
+        <p>
+            <label>simple click</label>
+            <input type="radio" value="click" checked v-model="choix">
+        </p>
+        <p>
+            <label>double click</label>
+            <input type="radio" value="dblclick" v-model="choix">
+        </p>
+        <img src="./image.jpeg" :width="taille" @[choix]="editsize"> <!-- !!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+        {{choix}}
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data(){
+                return{
+                    taille:300,
+                    choix:'click'
+                }
+            },
+
+            methods:{
+                editsize(){
+                    this.taille=this.taille*1.1
+                }
+            }
+        });
+        app.mount('#app')
+    </script>
+</body>
+</html>

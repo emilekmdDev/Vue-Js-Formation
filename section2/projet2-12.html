@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 2-12</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app"> 
+        <bienvenue @coucou="ditbonjour"></bienvenue>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            methods:{
+                ditbonjour(){
+                    alert('Bonjour')
+                }
+            }
+        });
+        app.component('bienvenue',{
+            template:'<button @click="$emit(\'coucou\')">click me</button>'
+        })
+        app.mount('#app')
+    </script>
+</body> 
+</html>

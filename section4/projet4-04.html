@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet 4-05</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app">
+        <btn></btn>
+    </div>
+    <script>
+        const {h} = Vue;
+        const Bouton = (props,context)=>{
+            return h('button','click me')
+        }
+        const app = Vue.createApp({
+            components:{
+                'btn':Bouton
+            }
+        });
+        app.mount('#app');
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PROJECT 2-01</title> 
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+        <style>
+            .tmp-enter-from,.tmp-leave-to{
+                opacity: 0;
+            }
+
+            .tmp-enter-active,.tmp-leave-active{
+                transition: 1s ease-in-out;
+                 
+            }
+        </style>
+    </head>
+    <body>
+        <div id="app"> 
+            <button @click="visible=!visible">
+                <span v-if="visible">texte 2</span>
+                <span v-else>texte 1</span>
+            </button>
+            
+            <transition name="tmp" mode="out-in">
+                <p v-if="visible" key="1">voici le texte 1</p>
+                <p v-else key="2">voici le texte 2</p>
+            </transition>
+        </div>
+        <script>
+            const app = Vue.createApp({
+                data(){
+                    return{
+                        visible:true
+                    }
+                }
+            });
+            app.mount('#app')
+        </script>
+    </body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PROJECT 2-32</title> 
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+        <style>
+            .grp-enter-from,.grp-leave-to{
+                opacity: 0;
+            }
+
+            .grp-enter-active,.grp-leave-active{
+                transition: opacity .5s ease-in-out;
+            }
+
+            .grp-move {
+            transition: transform .5s ease;
+            }
+
+        </style>
+    </head>
+    <body>
+        <div id="app"> 
+            <form @submit.prevent="add">
+                <input type="text" v-model="fruit">
+                <button type="submit">ajouter un fuit</button>
+            </form>
+            <transition-group name="grp" tag="ul">
+                <li v-for="(fruit,index) in fruits" :key="fruit">{{fruit}}</li>
+            </transition-group>
+        </div>
+        <script>
+            const app = Vue.createApp({
+                data(){
+                    return{
+                        fruit:'',
+                        fruits:[
+                            'bannane',
+                            'pommes',
+                            'poire',
+                        ]
+                    }
+                },
+                methods:{
+                    add(){
+                        this.fruits.unshift(this.fruit);
+                        this.fruits.pop()
+                    }
+                }
+            });
+            app.mount('#app')
+        </script>
+    </body>
+</html>

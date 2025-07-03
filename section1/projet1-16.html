@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 1-01</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app"> 
+        <p>quel language preferez vous ?</p>
+
+        <input type="radio" name="choix" value="HTMl" v-model="choix">
+        <label>HTML</label>
+        <input type="radio" name="choix" value="CSS" v-model="choix">
+        <label>CSS</label>
+        <input type="radio" name="choix" value="JS" v-model="choix">
+        <label>JS</label>
+        
+        <p>votre choix {{choix}}</p>
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data(){
+                return{
+                    choix:''
+                }
+            }
+        });
+        app.mount('#app')
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PROJECT 2-27</title> 
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    </head>
+    <body>
+        <div id="app"> 
+            <input type="text" v-model="saisie"><br>
+            <span v-show="message"> Frappe en cours ...</span>
+        </div>
+        <script>
+            const app = Vue.createApp({
+                data(){
+                    return{
+                        saisie:'',
+                        message:false
+                    }
+                },
+                watch:{
+                    saisie(value){
+                        if (this.message) {
+                            clearTimeout(t)
+                        }
+                        this.message=true
+                        t = setTimeout(()=>{
+                            this.message=false
+                        },3000)
+                    }
+                }
+            });
+            app.mount('#app')
+        </script>
+    </body>
+</html>

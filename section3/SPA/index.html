@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT spa</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/vue-router@4"></script>
+    <style>
+        .router-link-active{
+            background-color: aqua;
+        }
+    </style>
+</head>
+<body>
+    <div id="app"> 
+        <h1>Permiere Single Page Application</h1>
+        <ul>
+            <li><router-link to="/">page 1</router-link></li></li>
+            <li><router-link to="/page2">page 2</router-link></li>
+            <li><router-link to="/page3">page 3</router-link></li>
+        </ul>
+        <router-view></router-view>
+    </div>
+    <script>
+
+        const Page1 = {
+            template:'<div>Bienvenue sur la page 1</div>'
+        }
+
+        const Page2 = {
+            template:'<div>Bienvenue sur la page 2</div>'
+        }
+        const Page3 = {
+            template:'<div>Bienvenue sur la page 3</div>'
+        }
+
+        const router = VueRouter.createRouter({
+            history:VueRouter.createWebHistory(),
+            routes:[
+                {path:'/',component:Page1},
+                {path:'/page2',component:Page2},
+                {path:'/page3',component:Page3},
+            ]
+        }) 
+        const app = Vue.createApp({});
+        app.use(router);
+        app.mount('#app');
+    </script>
+</body>
+</html>

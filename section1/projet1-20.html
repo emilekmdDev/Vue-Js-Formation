@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 1-01</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app" @keydown="actionParent" tabindex="0">  
+        <input type="text" @keydown="action($event)">
+    </div>
+    <script> 
+        const app = Vue.createApp({
+            methods:{
+                action(event){
+                    console.log('evenement traité');
+                    // event.preventDefault();
+                    // event.stopPropagation();
+                },
+                
+                actionParent(){
+                    console.log('evenement parent');
+                    
+                }
+            }
+        });
+        app.mount('#app')
+    </script>
+</body>
+</html>

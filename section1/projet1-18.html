@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 1-01</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app"> 
+        <input type="text" placeholder="your name" v-model="name">
+        <input type="button" value="Hello" v-on:click="()=>display('hello')">
+        <input type="button" value="Bonjour" v-on:click="()=>display('Bonjour')">
+    </div>
+    <script>
+        const app = Vue.createApp({
+            data(){
+                return{
+                    name:''
+                }
+            },
+
+            methods:{
+                display(message){
+                    if(this.name!=""){
+                        alert(`${message} ${this.name}`)
+                    }else{
+                        alert(`enter your name`)
+                    }
+                }
+            }
+        });
+        app.mount('#app')
+    </script>
+</body>
+</html>

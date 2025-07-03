@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PROJECT 2-33</title> 
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    </head>
+    <body>
+        <div id="app"> 
+            <transition 
+                enter-active-class="animate__animated animate__zoomIn"
+                leave-active-class="animate__animated animate__zoomOut">
+                <h1 v-show="anime">Titre a animer</h1>
+            </transition > <br>
+            <button @click="anime=!anime">animer</button>
+        </div>
+        <script>
+            const app = Vue.createApp({
+                data(){
+                    return{
+                        anime:false
+                    }
+                }
+            });
+            app.mount('#app')
+        </script>
+    </body>
+</html>

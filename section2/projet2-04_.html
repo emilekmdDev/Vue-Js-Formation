@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 2-04_</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app"> 
+        <cpt-loc/> 
+    </div>
+    <script>
+        const CptLoc = {
+            data(){
+                return{
+                    nb:0
+                }
+            },
+            template: '<button @click = nb++>{{nb}}</button>'
+        }
+        const app = Vue.createApp({
+            components:{
+                'cpt-loc':CptLoc
+            }
+        });
+        app.mount('#app')
+    </script>
+</body> 
+</html>

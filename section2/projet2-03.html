@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 2-03</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app"> 
+        <rnd-loc></rnd-loc>
+        <rnd-loc></rnd-loc>
+        <rnd-loc></rnd-loc>
+    </div>
+    <script>
+        const RndLoc = {
+            data(){
+                return{
+                    nombre:Math.random()*(100-1)+1
+                }
+            },
+
+            template:`<div>{{nombre}}</div>`
+        }
+        const app = Vue.createApp({
+            components:{
+                'rnd-loc':RndLoc
+            }
+        });
+        app.mount('#app')
+    </script>
+</body> 
+</html>

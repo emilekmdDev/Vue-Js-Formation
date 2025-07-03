@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PROJECT 2-13</title> 
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    </head>
+    <body>
+        <div id="app"> 
+            {{somme}}
+            <compteur @increment="somme++"></compteur>
+            <compteur @increment="somme++"></compteur>
+            <compteur @increment="somme++"></compteur>
+        </div>
+        <script>
+            const app = Vue.createApp({
+                data(){
+                    return{
+                        somme:0
+                    }
+                }
+            });
+            app.component('compteur',{
+                data(){
+                    return{
+                        nb:0
+                    }
+                },
+                methods:{
+                    add_(){
+                        this.nb++;
+                        this.$emit('increment');
+                    }
+                },
+                template:'<button @click="add_">{{nb}}</button>'
+            })
+            app.mount('#app')
+        </script>
+    </body> 
+</html>

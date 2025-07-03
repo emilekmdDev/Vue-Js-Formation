@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT 1-01</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <style>
+        .gras{
+            font-weight: bolder;
+        }
+
+        .underline{
+            text-decoration: underline;          
+            
+        }
+
+        .italique{
+            font-style: italic; 
+        }
+
+    </style>
+</head>
+<body>
+    <div id="app"> 
+        
+        <input type="checkbox" id="gras" v-model="gras">
+        <label for="gras">Gras</label>
+
+        <input type="checkbox" id="Underline" v-model="underline">
+        <label for="Underline">Underline</label>
+
+        <input type="checkbox" id="Italique" v-model="italique">
+        <label for="Italique">Italique</label>
+
+        <p :class="{gras:gras,underline:underline,italique:italique}">Bonjour comment tu vas ?</p>
+
+    </div>
+    <script>
+
+        const app = Vue.createApp({
+            data(){
+                return{
+                    gras:false,
+                    underline:false,
+                    italique:false
+                }
+            }
+        });
+        app.mount('#app')
+    </script>
+</body>
+</html>

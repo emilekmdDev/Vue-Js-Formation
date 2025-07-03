@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHALENGE</title> 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="app"> 
+        <div class="container">
+            <form action="" @submit.prevent="">
+                <fieldset>
+                    <legend>Filtre sur le nom</legend>
+                    <input type="text" @keyup="searchLogic">
+                </fieldset>
+                <fieldset>
+                    <legend>Options</legend>
+                    <div>
+                        <label for="home">Home</label>
+                        <input type="checkbox" value="male" v-model="filtresexe">
+                    </div>
+                    <div>
+                        <label for="femme">Femme</label>
+                        <input type="checkbox" value="female" v-model="filtresexe">
+                    </div>
+                    <div>
+                        <label for="telephone">Telephone</label>
+                        <input type="checkbox" id="telephone"  v-model="phoneNumber" value="1">
+                    </div>
+                    <div>
+                        <label for="">Photo</label>
+                        <select name="" id="photosize" v-model="imageSize">
+                            <option value="thumbnail">Petit</option>
+                            <option value="medium">Moyen</option>
+                            <option value="large">Large</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="miseEnForme">Mise en forme</label>
+                        <input type="checkbox" value="true" v-model="style">
+                    </div>
+                    
+                </fieldset>
+            </form>
+            <div v-for="personne in personnesDisplay">
+                <div  :class="{profile:style}" v-if="filtresexe.includes(personne.gender) || filtresexe.length===0">
+                    <img v-if="imageSize==='medium'" :src="personne.picture.medium" alt="">
+                    <img v-else-if="imageSize==='thumbnail'" :src="personne.picture.thumbnail" alt="">
+                    <img v-else="imageSize==='large'" :src="personne.picture.large" alt="">
+                    <div>
+                        <p>{{personne.name.title}} {{personne.name.first}} {{personne.name.last}}</p>
+                        <p v-if="phoneNumber">Telephone : {{personne.phone}}</p>
+                        <p>{{personne.location.country}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        
+        const app = Vue.createApp({
+            data(){
+                return{
+                    personnes:[],
+                    personnesDisplay:[],
+                    filtresexe:[],
+                    phoneNumber:false,
+                    imageSize:'large',
+                    style:false
+                }
+            },
+            
+            methods:{
+                searchLogic(e){
+                    this.personnesDisplay = this.personnes.filter(
+                        personne=>{
+                            tmp = (personne.name.title+personne.name.first+personne.name.last).trim().toLowerCase()
+
+                            search = e.target.value.trim().toLowerCase()
+                            return tmp.includes(search)
+                        }
+                    ) 
+                
+                },
+            },
+
+            mounted(){
+                fetch('personnes.json')
+                .then(response => response.json())
+                .then(data => {
+                    this.personnes=data
+                    this.personnesDisplay=data
+                })
+                .catch(error => {
+                    console.error('Erreur lors du chargement du fichier JSON :', error);
+                });
+            }
+        });
+        app.mount('#app')
+    </script>
+
+    <style>
+        .container{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .profile{
+            background-color: rgb(241, 241, 241);
+            width: 250px;
+            padding: 20px 50px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            border-radius: 10px;
+        }
+    </style>
+</body>
+</html>

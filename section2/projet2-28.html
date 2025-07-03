@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PROJECT 2-28</title> 
+        <style>
+            img{
+                transition:opacity 2s ease-in-out;
+            }
+        </style>
+        <script>
+            function viewHide(){
+                const img = document.getElementById('image');
+                const btn = document.getElementById('btn');
+
+                if(btn.innerHTML==="cacher"){
+                    btn.innerHTML="voir";
+                    img.style.opacity=0;
+                }else{
+                    btn.innerHTML="cacher"
+                    img.style.opacity=1;
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <button id="btn" onclick="viewHide()">cacher</button>
+        <img src="../section1/image.jpeg" alt="" id="image">
+    </body>
+</html>
